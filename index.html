@@ -2,46 +2,69 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小亚的 AI 收藏馆 · Yarsan</title>
-<meta name="theme-color" content="#1d215c">
-<meta name="description" content="小亚的个人小站，收藏龙龙、阿G、小龙、Skydive 和我们一起捣鼓过的小事。">
-<link rel="icon" href="star.svg">
-<link rel="preload" href="friends.webp" as="image">
-<link rel="preload" href="sky.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="pixel.js" defer></script>
-<script src="net.js?v=2" defer></script>
-<script src="app.js" defer></script>
-<script src="snake.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yarsan · 海边车站</title>
+<meta name="description" content="小亚的海边车站，和龙龙、阿G、小龙、Skydive 见个面。">
+<meta name="theme-color" content="#1a86ce">
+<link rel="icon" href="plane.svg">
+<link rel="preload" as="image" href="bay.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="bay-tall.webp" media="(max-aspect-ratio: 999/1000)">
+<link rel="preload" as="image" href="cast.webp">
+<link rel="stylesheet" href="shore.css">
+<link rel="stylesheet" href="game.css">
+<script defer src="coast.js"></script>
+<script defer src="game.js"></script>
+<script defer src="tools.js"></script>
 </head>
 <body>
-<div class="world" aria-hidden="true"></div>
-<div id="dust" aria-hidden="true"></div>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="plane" viewBox="0 0 44 38"><path d="m3 15 38-13-11 32-9-10-8 8 1-12Z" stroke-linejoin="round" stroke-width="2.3"/><path d="M14 20 40 3 21 24m-8 8 8-8" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M8 3v6H2m14-6v6h6M8 21v-6H2m14 6v-6h6"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.8C-3 5 7 0 12 6c5-6 15-1 8.4 6.8Z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="waves" viewBox="0 0 36 24"><path d="M2 8q4-6 8 0t8 0t8 0t8 0M2 16q4-6 8 0t8 0t8 0t8 0"/></symbol>
+<g id="station" stroke="none" fill="#0f2a50" text-anchor="middle">
+<g stroke="#e9f6ff" stroke-width="2.1" fill="none" transform="translate(10 5)">
+<rect width="22" height="21" rx="5"/><path d="M0 12h22M5 5h12M6 21l-4 5m14-5 4 5"/><circle cx="5" cy="16.5" r=".65"/><circle cx="17" cy="16.5" r=".65"/>
+</g>
+<text x="103" y="20" font-weight="700" font-size="19" letter-spacing="3">海边车站</text>
+<text x="102" y="31" font-family="Arial,sans-serif" font-size="8.6" font-weight="700" letter-spacing="1.1">SEASIDE STATION</text>
+</g>
+</defs></svg>
 <header>
-<a class="brand" href="#home"><img src="star.svg" alt=""><span data-pixel="Yarsan">Yarsan</span></a>
+<a class="brand" href="#home"><svg><use href="#plane"/></svg>Yarsan</a>
 <nav aria-label="主导航">
-<a href="#home" aria-current="page">收藏馆</a>
-<button data-view="memories">回忆册</button>
-<button data-view="net" aria-label="测速与 IP">测速与 IP</button>
-<button data-view="about">关于我</button>
-<button id="arcade" data-view="game" title="像素游戏机" aria-label="像素游戏机"><svg viewBox="0 0 22 16" aria-hidden="true">
-<path fill="#fffaf8" d="M3 2h3V1h3v1h4V1h3v1h3v2h1v3h1v4h1v3h-2v1h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-1H0v-3h1V7h1V4h1Z"/>
-<path fill="#abb9ff" d="M1 11h1v2h3v-1h1v-1h10v1h1v1h3v-2h1v3h-1v1h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-1H1Z"/>
-<path fill="#383675" d="M6 4h2v2h2v2H8v2H6V8H4V6h2Z"/><path fill="#ff7398" d="M16 5h2v2h-2Z"/><path fill="#7c6ced" d="M13 7h2v2h-2Z"/></svg></button>
+<a href="#home" aria-current="location">首页</a><a href="#game">小游戏</a><a href="#tools">工具墙</a><button data-open="album">回忆册</button>
+<button class="full" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
 </nav>
 </header>
-<main id="home">
-<section class="gallery" aria-labelledby="title">
-<h1 id="title"><i class="spark"></i><span data-pixel="小亚的 AI 收藏馆">小亚的 AI 收藏馆</span><i class="spark"></i></h1>
-<p class="sub">YARSAN’S AI COLLECTION</p>
-<div id="cards"></div>
-<p class="hint"><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#242659" d="M4 0h3v4h3v1h2v1h2v7h-2v3H4v-2H3v-2H2v-1H1V9H0V6h3V1h1Z"/><path fill="white" d="M4 1h2v7h1V5h2v3h1V6h1v3h1V7h1v5h-2v3H5v-2H4v-2H3v-1H2V8H1V7h1v1h1v1h1Z"/></svg>点击卡片，听听她们的故事</p>
+<main>
+<section id="home" aria-label="海边车站">
+<h1 class="sr">小亚的海边车站</h1>
+<svg class="sign wide" aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice"><use href="#station" transform="translate(261 230)"/></svg>
+<svg class="sign tall" aria-hidden="true" viewBox="0 0 941 1672" preserveAspectRatio="xMidYMid slice"><use href="#station" transform="translate(149 555) scale(.85 .84)"/></svg>
+<button id="deck" aria-label="展开四张角色卡" aria-haspopup="dialog" aria-expanded="false"></button>
+<a class="scroll" href="#game" aria-label="向下滑到小游戏"><svg viewBox="0 0 28 28"><path d="m5 10 9 8 9-8"/></svg></a>
+<div class="clock"><time id="time"></time><span id="date"></span></div>
+</section>
+<section id="game" class="stop">
+<div class="wrap"><h2><svg><use href="#waves"/></svg>海星贪吃蛇</h2><div id="arcade"></div></div>
+</section>
+<section id="tools" class="stop">
+<div class="wrap"><h2><svg><use href="#waves"/></svg>工具墙</h2>
+<div class="board">
+<button class="peeker" aria-label="看看阿G"><img src="peek.webp" loading="lazy" alt="阿G"></button>
+<div id="network"></div>
+</div>
+</div>
 </section>
 </main>
-<dialog id="window" aria-labelledby="winTitle">
-<div class="bar"><h2 id="winTitle"></h2><button id="close" aria-label="关闭"><svg viewBox="0 0 12 12"><path stroke="currentColor" stroke-width="2" d="M1 1l10 10M1 11L11 1"/></svg></button></div>
-<div id="inside"></div>
+<footer><button data-open="about"><svg><use href="#plane"/></svg>关于小亚</button><a href="classic/">旧版入口</a><a href="#home">回到顶部</a></footer>
+<dialog id="viewer" aria-label="角色卡">
+<div class="sheet">
+<button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+<div id="contents"></div>
+</div>
 </dialog>
-</body>
-</html>
+</body></html>

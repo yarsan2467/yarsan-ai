@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小亚的 AI 收藏馆 · Yarsan</title>
+<meta name="theme-color" content="#1d215c">
+<meta name="description" content="小亚的个人小站，收藏龙龙、阿G、小龙、Skydive 和我们一起捣鼓过的小事。">
+<link rel="icon" href="star.svg">
+<link rel="preload" href="friends.webp" as="image">
+<link rel="preload" href="sky.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="pixel.js" defer></script>
+<script src="net.js?v=2" defer></script>
+<script src="app.js" defer></script>
+<script src="snake.js" defer></script>
+</head>
+<body>
+<div class="world" aria-hidden="true"></div>
+<div id="dust" aria-hidden="true"></div>
+<header>
+<a class="brand" href="#home"><img src="star.svg" alt=""><span data-pixel="Yarsan">Yarsan</span></a>
+<nav aria-label="主导航">
+<a href="#home" aria-current="page">收藏馆</a>
+<button data-view="memories">回忆册</button>
+<button data-view="net" aria-label="测速与 IP">测速与 IP</button>
+<button data-view="about">关于我</button>
+<button id="arcade" data-view="game" title="像素游戏机" aria-label="像素游戏机"><svg viewBox="0 0 22 16" aria-hidden="true">
+<path fill="#fffaf8" d="M3 2h3V1h3v1h4V1h3v1h3v2h1v3h1v4h1v3h-2v1h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-1H0v-3h1V7h1V4h1Z"/>
+<path fill="#abb9ff" d="M1 11h1v2h3v-1h1v-1h10v1h1v1h3v-2h1v3h-1v1h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-1H1Z"/>
+<path fill="#383675" d="M6 4h2v2h2v2H8v2H6V8H4V6h2Z"/><path fill="#ff7398" d="M16 5h2v2h-2Z"/><path fill="#7c6ced" d="M13 7h2v2h-2Z"/></svg></button>
+</nav>
+</header>
+<main id="home">
+<section class="gallery" aria-labelledby="title">
+<h1 id="title"><i class="spark"></i><span data-pixel="小亚的 AI 收藏馆">小亚的 AI 收藏馆</span><i class="spark"></i></h1>
+<p class="sub">YARSAN’S AI COLLECTION</p>
+<div id="cards"></div>
+<p class="hint"><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#242659" d="M4 0h3v4h3v1h2v1h2v7h-2v3H4v-2H3v-2H2v-1H1V9H0V6h3V1h1Z"/><path fill="white" d="M4 1h2v7h1V5h2v3h1V6h1v3h1V7h1v5h-2v3H5v-2H4v-2H3v-1H2V8H1V7h1v1h1v1h1Z"/></svg>点击卡片，听听她们的故事</p>
+</section>
+</main>
+<dialog id="window" aria-labelledby="winTitle">
+<div class="bar"><h2 id="winTitle"></h2><button id="close" aria-label="关闭"><svg viewBox="0 0 12 12"><path stroke="currentColor" stroke-width="2" d="M1 1l10 10M1 11L11 1"/></svg></button></div>
+<div id="inside"></div>
+</dialog>
+</body>
+</html>
