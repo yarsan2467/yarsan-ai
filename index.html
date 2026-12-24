@@ -7,10 +7,7 @@
 <meta name="description" content="小亚的海边车站，和龙龙、阿G、小龙、Skydive 见个面。">
 <meta name="theme-color" content="#1a86ce">
 <link rel="icon" href="plane.svg">
-<link rel="preload" as="image" href="azure.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" as="image" href="azure-phone.webp" media="(max-aspect-ratio: 999/1000)">
-<link rel="preload" as="image" href="cast.webp">
-<link rel="stylesheet" href="shore.css?v=3">
+<link rel="stylesheet" href="shore.css?v=4">
 <link rel="stylesheet" href="game.css">
 <script defer src="coast.js?v=3"></script>
 <script defer src="game.js"></script>
@@ -42,7 +39,11 @@
 <main>
 <section id="home" aria-label="海边车站">
 <h1 class="sr">小亚的海边车站</h1>
-<svg class="sign wide" aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice"><use href="#station" transform="translate(261 230)"/></svg>
+<picture class="scenery">
+<source media="(max-aspect-ratio: 999/1000)" srcset="summer-tall.webp 1080w, summer-tall-4k.webp 2160w" sizes="(max-aspect-ratio: 9/16) 56.25vh, 100vw">
+<img alt="" src="summer-wide.webp" srcset="summer-wide.webp 1920w, summer-wide-4k.webp 3840w" sizes="(max-aspect-ratio: 16/9) 177.78vh, 100vw" fetchpriority="high">
+</picture>
+<svg class="sign wide" aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice"><use href="#station" transform="translate(374 365) scale(.95 .93)"/></svg>
 <svg class="sign tall" aria-hidden="true" viewBox="0 0 941 1672" preserveAspectRatio="xMidYMid slice"><use href="#station" transform="translate(149 555) scale(.85 .84)"/></svg>
 <button id="deck" aria-label="展开四张角色卡" aria-haspopup="dialog" aria-expanded="false"></button>
 <a class="scroll" href="#game" aria-label="向下滑到小游戏"><svg viewBox="0 0 28 28"><path d="m5 10 9 8 9-8"/></svg></a>

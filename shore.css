@@ -18,7 +18,9 @@ nav a:after,nav button:not(.full):after{content:'';position:absolute;bottom:1px;
 nav :is([aria-current],a:hover,button:hover)::after{transform:scaleX(1)}
 .full{padding:7px;margin-right:-7px}
 .full svg{stroke-width:1.9}
-#home{position:relative;height:100vh;height:100svh;min-height:390px;isolation:isolate;overflow:hidden;color:#fff;background:#1474bb url('azure.webp') center center/cover no-repeat}
+#home{position:relative;height:100vh;height:100svh;min-height:390px;isolation:isolate;overflow:hidden;color:#fff;background:#1474bb}
+.scenery{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.scenery img{display:block;width:100%;height:100%;object-fit:cover}
 #home:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,35,71,.44),transparent 19%,transparent 63%,rgba(0,52,88,.09) 76%,rgba(2,38,71,.33))}
 .sign{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sign.tall{display:none}
@@ -34,8 +36,11 @@ nav :is([aria-current],a:hover,button:hover)::after{transform:scaleX(1)}
 #deck .photo{position:absolute;inset:0;transform:rotate(var(--tilt));transition:transform .42s cubic-bezier(.2,.8,.24,1.2);border:1px solid #ffffffab}
 @media(hover:hover){#deck:hover .photo{transform:rotate(calc(var(--tilt)*1.18))}.spread button:hover{translate:0 -9px}.close:hover{scale:1.08}.peeker:hover{rotate:4deg}}
 .picture{display:block;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:.92;width:100%;border-radius:4.3%;background:#e0edf4}
-.p0{--pos:0% 0%}.p1{--pos:100% 0%}.p2{--pos:0% 100%}.p3{--pos:100% 100%}
-.picture:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;aspect-ratio:1;background:url('cast.webp') var(--pos)/201% 201% no-repeat}
+.p0{--portrait:url('longlong-sunset.webp')}
+.p1{--portrait:url('ag-seaside.webp')}
+.p2{--portrait:url('xiaolong-seaside.webp')}
+.picture:after{content:'';position:absolute;inset:0;background:var(--portrait) center top/cover no-repeat}
+.p3 .picture:after,.picture.p3:after{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;aspect-ratio:1;background:url('cast.webp') 100% 100%/201% 201% no-repeat}
 .caption{flex:1;justify-content:space-between;color:#273951;padding:0 5%;font-weight:600;font-size:clamp(1rem,1.2vw,1.3rem);letter-spacing:.06em}
 .caption svg{width:1.1em;height:1.1em;stroke-width:1.7;color:#82a5b9}
 .loved .caption svg,.like[aria-pressed=true] svg{color:#fc7291;fill:currentColor}
@@ -86,6 +91,7 @@ dialog::backdrop{background:#0929406b;backdrop-filter:blur(12px)}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
 .profile{display:grid;grid-template-columns:43% 1fr;align-items:center;padding:14px}
 .profile .picture{aspect-ratio:.8;border-radius:18px}
+.profile .picture.p0{aspect-ratio:2/3}
 .story{padding:36px 26px 22px}
 .name{gap:12px}
 .like{padding:6px;color:#83a1af}
@@ -101,7 +107,6 @@ dialog::backdrop{background:#0929406b;backdrop-filter:blur(12px)}
 @media(max-aspect-ratio:999/1000){
  .sign.wide{display:none}
  .sign.tall{display:block}
- #home{background-image:url('azure-phone.webp')}
  #deck{--w:clamp(118px,26vw,194px)}
 }
 @media(max-width:760px){
@@ -131,6 +136,8 @@ dialog::backdrop{background:#0929406b;backdrop-filter:blur(12px)}
 @media(max-width:540px){
  .profile{display:block;padding:10px}
  .profile .picture{width:min(100%,36svh);aspect-ratio:1;margin:auto;border-radius:20px}
+ .profile .picture:not(.p3){width:min(100%,28.8svh);aspect-ratio:4/5}
+ .profile .picture.p0{width:min(100%,24svh);aspect-ratio:2/3}
  .story{padding-top:14px}
  .story p{margin:8px 0 14px}
  .detail{width:min(91vw,380px)}
