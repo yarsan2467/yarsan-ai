@@ -43,7 +43,6 @@
   padding: 12px 8px 3px 14px;
 }
 #arcade .sea-points {gap: 9px; white-space: nowrap; font-variant-numeric: tabular-nums}
-#arcade .sea-points svg {width: 24px; height: 24px; flex-shrink: 0; stroke: none}
 #arcade .sea-points b {font-size: 1.34rem}
 #arcade .sea-points small {
   padding-inline-start: 16px;
@@ -82,7 +81,7 @@
   pointer-events: none;
   position: absolute;
   left: 50%;
-  bottom: 9%;
+  bottom: 5%;
   transform: translateX(-50%);
   white-space: nowrap;
   color: #204d68;
@@ -90,12 +89,28 @@
   padding: 9px 19px;
   border: 1px solid rgb(255 255 255 / .8);
   border-radius: 99px;
-  font-size: .9rem;
+  font-size: clamp(.75rem, 2.8vw, .9rem);
   font-weight: 500;
   box-shadow: 0 5px 16px #07609617;
 }
 #arcade .sea-note:empty {display: none}
+#arcade .set-meter {display:flex;align-items:center;gap:6px}
+#arcade .set-meter span {
+  width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  color:#7692a5;background:#e7f2f8;transition:color .18s, background .18s;
+}
+#arcade .set-meter svg {width:16px;height:16px;stroke:none;fill:currentColor}
+#arcade .set-meter span.collected {color:#fff;background:var(--ink)}
+#arcade .set-meter small {color:#457186;font-size:.84rem;margin-left:4px;white-space:nowrap}
+@media (max-width: 800px) {
+  #arcade .sea-toolbar {flex-wrap:wrap;row-gap:8px}
+  #arcade .set-meter {flex:1 0 100%;order:3;justify-content:center;padding:4px 0 6px}
+  #arcade .set-meter span {width:23px;height:23px}
+  #arcade .set-meter svg {width:14px;height:14px}
+}
 @media (max-width: 660px) {
+  #arcade .sea-note {bottom:3%;padding:6px 11px}
+  #arcade .sea-points>span {font-size:.9rem}
   #arcade {border-radius: 24px; padding: 7px}
   #arcade .sea-board {border-radius: 18px}
   #arcade canvas {aspect-ratio: 1}
@@ -107,7 +122,6 @@
 }
 @media (max-width: 410px) {
   #arcade .sea-points b {font-size: 1.1rem}
-  #arcade .sea-points svg {width: 19px; height: 19px}
   #arcade button.sea-go {padding-inline: 11px}
   #arcade button.sea-go svg {display: none}
   #arcade .sea-toolbar {flex-wrap: wrap}
