@@ -14,7 +14,7 @@ function networkPanel(el){
  let running,closed=false,lookup;
  async function read(url,signal,type,body){
    const ctrl=new AbortController();
-   const stop=()=>ctrl.abort(),timer=setTimeout(stop,10000);
+   const stop=()=>ctrl.abort(),timer=setTimeout(stop,body?18000:12000);
    signal.addEventListener('abort',stop);
    try{
     if(signal.aborted)throw Error();
@@ -53,11 +53,21 @@ function networkPanel(el){
     const ping=pings.sort((a,b)=>a-b)[1];lat.textContent=Math.round(ping);
     const rate=(n,t)=>(n*8/(1000*t)).toFixed(2);
     stage='下载';msg.textContent='正在下载测试数据…';
-    const n=ping>300?512000:4000000;
-    down.textContent=rate(n,await sample(n));
+    let n=ping>300?256000:4000000;
+    try{down.textContent=rate(n,await sample(n))}
+    catch(error){
+     if(signal.aborted)throw error;
+     msg.textContent='下载未完成，正在用小数据包重试…';
+     n=128000;down.textContent=rate(n,await sample(n));
+    }
     stage='上传';msg.textContent='正在上传测试数据…';
-    const m=ping>300?256000:1500000;
-    up.textContent=rate(m,await sample(m,true));
+    let m=Number(down.textContent)<2?48000:ping>300?96000:1500000;
+    try{up.textContent=rate(m,await sample(m,true))}
+    catch(error){
+     if(signal.aborted)throw error;
+     msg.textContent='上传未完成，正在用小数据包重试…';
+     m=16000;up.textContent=rate(m,await sample(m,true));
+    }
     msg.textContent='测速完成，显示的是本次请求的平均速度。';
    }catch{msg.textContent=signal.aborted?'测速已停止。':stage+'测试失败，请检查网络后重试。'}
    finally{running=null;if(!closed)btn.textContent='重新测速'}
