@@ -41,7 +41,7 @@ function fan(){
  const r=deck.getBoundingClientRect();
  content.querySelectorAll('.spread button').forEach((b,i)=>{
   b.onclick=()=>profile(i);
-  if(reduced.matches)return;
+  if(reduced.matches||r.bottom<0)return;
   const p=b.firstElementChild,t=p.getBoundingClientRect();
   p.animate([{transform:'translate('+(r.left-t.left)+'px,'+(r.bottom-t.bottom)+'px) rotate('+turns[i]+'deg) scale('+r.width/t.width+')'},{transform:'none'}],{duration:410+40*i,easing:'cubic-bezier(.2,.76,.21,1)',fill:'backwards'});
  });
@@ -71,12 +71,12 @@ q('[data-open="about"]').onclick=about;
 function close(){
  if(dlg.className!=='fan'||reduced.matches||!dlg.open){dlg.close();return}
  if(dlg.classList.contains('fold'))return;
- const r=deck.getBoundingClientRect();
+ const r=deck.getBoundingClientRect(); if(r.bottom<0){dlg.close();return}
  dlg.classList.add('fold');
  const motions=Array.from(content.querySelectorAll('.photo'),(p,i)=>{
   p.getAnimations().forEach(a=>a.cancel());
   const t=p.getBoundingClientRect();
-  return p.animate([{transform:'none'},{transform:'translate('+(r.left-t.left)+'px,'+(r.bottom-t.bottom)+'px) rotate('+turns[i]+'deg) scale('+r.width/t.width+')'}],{duration:270,easing:'ease-in',fill:'forwards'}).finished;
+  return p.animate([{transform:'none'},{transform:'translate('+(r.left-t.left)+'px,'+(r.bottom-t.bottom)+'px) rotate('+turns[i]+'deg) scale('+r.width/t.width+')'}],{duration:210,easing:'ease-in',fill:'forwards'}).finished;
  });
  Promise.allSettled(motions).then(()=>{if(dlg.classList.contains('fold'))dlg.close()});
 }
